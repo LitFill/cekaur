@@ -1,16 +1,34 @@
-# Cabal files
+# Haskell
+dist/
 dist-newstyle/
-.cabal-sandbox/
-cabal.sandbox.config
-
-# Stack files
-.stack-work/
-
-# Haskell intermediate files
+cabal-dev/
 *.o
 *.hi
 *.dyn_o
 *.dyn_hi
+*.prof
+*.aux
+*.cache
+*.exe
+*.bak
+*.hie
+.hpc
 
-# GHCi files
-.ghci_history
+# Stack
+.stack-work/
+
+# Cabal
+cabal.project.local
+cabal.project.local~
+.cabal-sandbox/
+cabal.sandbox.config
+
+# Nix
+result
+.ghc.environment.*
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~

@@ -1,67 +1,67 @@
 # cekaur
 
-`cekaur` adalah utilitas baris perintah sederhana untuk memeriksa apakah Arch User Repository (AUR) sedang online dan dapat dijangkau.
+`cekaur` is a simple command-line utility to check if the Arch User Repository (AUR) is online and reachable. It is implemented in both Haskell and Bash, providing a lightweight and efficient way to check the AUR status.
 
-## Fitur
+## Features
 
-- Cek status AUR dengan cepat.
-- Opsi output dalam format JSON untuk integrasi dengan skrip lain.
-- Mode *verbose* untuk menampilkan informasi *header* HTTP.
-- Diimplementasikan dalam Haskell dan Bash.
+- **Fast AUR Status Check**: Quickly check if the AUR is online.
+- **JSON Output**: Option to output the status in JSON format for easy integration with other scripts.
+- **Verbose Mode**: Display detailed HTTP header information for debugging purposes.
+- **Dual Implementation**: Available as a robust Haskell executable and a simple Bash script.
 
-## Instalasi
+## Installation
 
-### Dari Repositori Git
+### From Git Repository
 
-1.  **Klon repositori:**
+1.  **Clone the repository:**
 
     ```bash
     git clone https://github.com/username/cekaur.git
     cd cekaur
     ```
 
-2.  **Instalasi (Haskell):**
+2.  **Install (Haskell):**
 
-    Pastikan Anda memiliki [GHC](https://www.haskell.org/ghc/) dan [Cabal](https://www.haskell.org/cabal/) terinstal.
+    Ensure you have [GHC](https://www.haskell.org/ghc/) and [Cabal](https://www.haskell.org/cabal/) installed.
 
     ```bash
     cabal update
     cabal install
     ```
 
-    Ini akan menginstal *executable* `cekaur` ke direktori `~/.cabal/bin`.
+    This will install the `cekaur` executable to `~/.cabal/bin`.
 
-### Skrip Bash
+### Bash Script
 
-Jika Anda tidak ingin menginstal versi Haskell, Anda dapat menggunakan skrip Bash yang tersedia.
+If you prefer not to install the Haskell version, you can use the provided Bash script.
 
 ```bash
 ./check_aur.sh
 ```
 
-## Penggunaan
+## Usage
 
-### Versi Haskell
+### Haskell Version
 
 ```bash
 cekaur [OPTIONS]
 ```
 
-### Opsi
+### Options
 
-- `-v`, `--verbose`: Mengaktifkan output *verbose*.
-- `-j`, `--json`: Mengaktifkan output dalam format JSON.
+- `-v`, `--verbose`: Enable verbose output.
+- `-j`, `--json`: Enable JSON output.
 
-### Contoh
+### Examples
 
-- **Cek status dasar:**
+- **Basic Status Check:**
 
   ```bash
   $ cekaur
   AUR is up and running (HTTP status: 200).
   ```
 
-- **Cek status dengan output *verbose*:**
+- **Verbose Status Check:**
 
   ```bash
   $ cekaur --verbose
@@ -69,26 +69,26 @@ cekaur [OPTIONS]
   Checking status of: https://aur.archlinux.org
   ---
   HTTP/2 200 OK
-  ... (header lainnya) ...
+  ... (other headers) ...
   ---
   AUR is up and running (HTTP status: 200).
   ```
 
-- **Cek status dengan output JSON:**
+- **JSON Status Check:**
 
   ```bash
   $ cekaur --json
   {"status":"up","http_code":200}
   ```
 
-### Skrip Bash
+### Bash Script
 
-Skrip Bash mendukung opsi yang sama dengan versi Haskell.
+The Bash script supports the same options as the Haskell version.
 
 ```bash
 ./check_aur.sh [--verbose] [--json]
 ```
 
-## Lisensi
+## License
 
-Proyek ini dilisensikan di bawah Lisensi MIT. Lihat file `LICENSE` untuk detailnya.
+This project is licensed under the MIT License. See the `LICENSE` file for details.

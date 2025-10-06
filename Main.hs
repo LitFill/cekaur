@@ -42,14 +42,14 @@ data Options = Options
     }
 
 
--- | Canonical data type to hold the result, unifying AurStatus and AurStatusVerbose.
--- Fields for verbose/error output are optional (Maybe).
+-- | Canonical data type to hold the result. Fields for verbose/error output
+-- are optional (Maybe).
 data CheckResult = CheckResult
-    { resultStatus    :: Text.Text                  -- ^ "up", "down", or "error"
-    , resultCode      :: Int                        -- ^ HTTP code or 0 for network error
-    , resultErrorMsg  :: Maybe Text.Text            -- ^ Network error message
-    , responseStatus  :: Maybe Http.Status          -- ^ Full HTTP status for verbose
-    , responseHeaders :: Maybe Http.ResponseHeaders -- ^ Full headers for verbose
+    { resultStatus    :: Text.Text
+    , resultCode      :: Int
+    , resultErrorMsg  :: Maybe Text.Text
+    , responseStatus  :: Maybe Http.Status
+    , responseHeaders :: Maybe Http.ResponseHeaders
     }
 
 
@@ -73,17 +73,15 @@ mkCheckResult st cd resp = CheckResult
     }
 
 
--- | Pure function to convert HTTP Headers (ByteString-based) into an Aeson Object
--- with Text keys and values, ensuring correct encoding.
+-- | Pure function to convert HTTP Headers (ByteString-based) into an Aeson
+-- Object with Text keys and values, ensuring correct encoding.
 httpHeadersToObject :: Http.ResponseHeaders -> Aeson.Value
 httpHeadersToObject headers =
     Aeson.object $ map headerToPair headers
   where
     headerToPair (hName, hValue) =
         let key = Aeson.fromText (Text.decodeUtf8 (CI.original hName))
-            -- ^ HeaderName is ByteString (CI ByteString in http-types), convert to Text Key
             val = Aeson.String (Text.decodeUtf8 hValue)
-            -- ^ HeaderValue is ByteString, convert to Text String
          in key .= val
 
 

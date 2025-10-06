@@ -1,11 +1,18 @@
-# Revision history for cekaur
+# Changelog
 
-## 0.1.1.0 -- 2025-10-06
+All notable changes to this project will be documented in this file.
 
-* Added `README.md` with usage instructions.
-* Added `LICENSE` file (MIT License).
-* Updated `CHANGELOG.md`.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to the [Haskell Package Versioning Policy](https://pvp.haskell.org/).
 
-## 0.1.0.0 -- 2025-10-06
+## [1.0.0.0] - 2025-10-06
 
-* First version. Released on an unsuspecting world.
+### Added
+
+- Initial version of `cekaur`.
+- Haskell implementation with verbose and JSON output options.
+- Bash script implementation with verbose and JSON output options.
+- README with installation and usage instructions.
+- MIT License.
+- .gitignore for Haskell projects.
+- This CHANGELOG file.
