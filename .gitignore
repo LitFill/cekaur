@@ -1,0 +1,16 @@
+# Cabal files
+dist-newstyle/
+.cabal-sandbox/
+cabal.sandbox.config
+
+# Stack files
+.stack-work/
+
+# Haskell intermediate files
+*.o
+*.hi
+*.dyn_o
+*.dyn_hi
+
+# GHCi files
+.ghci_history
