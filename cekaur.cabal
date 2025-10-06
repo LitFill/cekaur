@@ -19,6 +19,7 @@ executable cekaur
                       aeson,
                       bytestring,
                       text,
-                      http-types
+                      http-types,
+                      ansi-terminal
     hs-source-dirs:   .
     default-language: GHC2024
