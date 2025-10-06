@@ -14,12 +14,13 @@ executable cekaur
     import:           warnings
     main-is:          Main.hs
     build-depends:    base ^>=4.21.0.0,
-                      http-conduit,
-                      optparse-applicative,
                       aeson,
+                      ansi-terminal,
                       bytestring,
-                      text,
+                      case-insensitive,
+                      http-conduit,
                       http-types,
-                      ansi-terminal
+                      optparse-applicative,
+                      text,
     hs-source-dirs:   .
     default-language: GHC2024
